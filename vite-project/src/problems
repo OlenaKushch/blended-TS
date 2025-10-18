@@ -1,0 +1,167 @@
+////////////////////////////////////////
+// function fetchUserName(): Promise<string> {
+//     return new Promise((resolve) => {
+//         setTimeout(() =>  resolve("John Doe"), 1000);
+//         });
+// }
+// fetchUserName().then((userName: string) => console.log(userName));
+
+
+// Створи функцію fetchUserAge, яка повертає проміс з віком користувача.
+
+// Умови:
+
+// Функція не приймає аргументів
+
+// Проміс виконується через 1500 мс
+
+// Повернене значення: число 25
+
+// Додай тип: Promise<number>
+
+// Виведи результат у консоль за допомогою .then
+
+function fetchUserAge(): Promise<number> {
+    return new Promise((resolve) => {
+        setTimeout(() => resolve(25), 1500);
+    })
+}
+fetchUserAge().then((userAge: number) => console.log(userAge));
+
+// ✅ Задача 2
+
+// Створи функцію fetchIsAdmin, яка повертає проміс із булевим значенням.
+
+// Умови:
+
+// Функція не приймає аргументів
+
+// Проміс виконується через 500 мс
+
+// Повертає: true
+
+// Тип: Promise<boolean>
+
+// Вивести в консоль
+
+function fetchIsAdmin(): Promise<boolean> {
+    return new Promise((resolve) => {
+        setTimeout(() => resolve(true), 500);
+    })
+}
+fetchIsAdmin().then((isAdmin: boolean) => console.log(isAdmin)); 
+// ✅ Задача 3
+
+// Створи функцію fetchUserData, яка повертає проміс з об’єктом користувача.
+
+// Умови:
+
+// Об’єкт має вигляд:
+// { name: "John", age: 30 }
+
+// Використай інтерфейс User
+
+// Проміс виконується через 2 секунди
+
+// Тип: Promise<User>
+
+// Вивести в консоль name користувача
+
+
+interface User {
+    name: string;
+    age: number;
+}
+function fetchUserData():
+    Promise < User > {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ name: 'John', age: 30 }), 2000);
+        })
+    }
+    fetchUserData().then((userData: User) => console.log(userData));
+// ✅ Задача 4
+
+// Створи функцію fetchCities, яка повертає масив міст.
+
+// Умови:
+
+// Проміс виконується через 1200 мс
+
+// Повертає масив рядків: ["Kyiv", "Lviv", "Odessa"]
+
+// Тип: Promise<string[]>
+
+// Використай .then, щоб:
+
+// Вивести кожне місто окремо (forEach)
+function fetchCities(): Promise<string[]>{
+    return new Promise((resolve) => {
+        setTimeout(() => resolve(["Kyiv", "Lviv", "Odessa"]), 1200);
+    })
+
+}
+fetchCities().then((cities) => {
+    cities.forEach(city => {
+        console.log(city);
+        
+    });
+});
+// Задача
+// Створи функцію fetchFruits, яка повертає масив фруктів.
+
+// Умови:
+// Функція не приймає аргументів.
+// Проміс виконується через 1500 мс (щоб імітувати запит).
+// Повертає масив рядків: ["Apple", "Banana", "Orange", "Mango"].
+// Тип функції: Promise<string[]>.
+// Використай .then, щоб:
+// Вивести кожен фрукт окремо в консоль через forEach.
+// Додатково вивести номер кожного фрукта (індекс).
+// Підказки
+// Для затримки використай setTimeout.
+// Колбек forEach може мати 2 аргументи: (item, index).
+
+function fetchFruits(): Promise<string[]> {
+    return new Promise((resolve) => {
+        setTimeout(() => resolve(["Apple", "Banana", "Orange", "Mango"]), 1500);
+    })
+
+}
+fetchFruits().then((fruits) => fruits.forEach(fruit => { console.log(fruit) })
+);
+// ✅ Задача 5
+
+// Створи функцію fetchNumber, яка іноді "ламається".
+
+// Умови:
+
+// Функція не приймає аргументів
+
+// Проміс виконується через 1000 мс
+
+// З імовірністю 50%:
+
+// resolve(42)
+
+// reject("Error: cannot fetch number")
+
+// Тип: Promise<number>
+
+// Використай .then та .catch для виводу результату
+
+// ✅ Задача 6 (трохи складніша)
+
+// Послідовність промісів
+
+// Створи 3 функції:
+
+// fetchStep1(): Promise<string> // повертає "Step 1" через 1 сек
+// fetchStep2(): Promise<string> // повертає "Step 2" через 1 сек
+// fetchStep3(): Promise<string> // повертає "Step 3" через 1 сек
+
+
+// Потім виклич їх послідовно через .then так, щоб в консолі вивелося:
+
+// Step 1
+// Step 2
+// Step 3
